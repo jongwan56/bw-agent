@@ -1,0 +1,54 @@
+{
+  "name": "bw-agent",
+  "version": "0.1.0",
+  "description": "Bitwarden/Vaultwarden CLI and CDP passkey helper for AI agents",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jongwan56/bw-agent.git"
+  },
+  "author": "Jongwan Lee",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "bw-agent": "./bin/bw-agent.mjs"
+  },
+  "exports": {
+    ".": "./src/passkey.mjs",
+    "./passkey": "./src/passkey.mjs",
+    "./sanitize": "./src/sanitize.mjs",
+    "./config": "./src/config.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "native/*.rs",
+    "cli/",
+    "native/node/",
+    "native/build.mjs",
+    "Cargo.toml",
+    "Cargo.lock"
+  ],
+  "scripts": {
+    "test": "cd test && node --test",
+    "build": "node native/build.mjs",
+    "pretest": "npm run build",
+    "install": "npm run build"
+  },
+  "keywords": [
+    "bitwarden",
+    "vaultwarden",
+    "ai-agent",
+    "secrets",
+    "passkey",
+    "webauthn",
+    "cdp",
+    "cli"
+  ]
+}

@@ -1,0 +1,50 @@
+[package]
+name = "bw-agent-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/jongwan56/bw-agent"
+publish = false
+
+[lib]
+path = "native/lib.rs"
+
+[dependencies]
+aho-corasick = "1"
+psl = "2"
+rand = "0.9"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+zeroize = "1"
+
+rpassword = "7"
+plist = "1"
+
+[workspace]
+members = ["native/node"]
+
+[[bin]]
+name = "bw-agent"
+path = "cli/main.rs"
+
+[dependencies.anyhow]
+version = "1"
+[dependencies.clap]
+version = "4"
+features = ["derive", "env"]
+[dependencies.serde]
+version = "1"
+features = ["derive"]
+[dependencies.serde_json]
+version = "1"
+[dependencies.url]
+version = "2"
+[dependencies.regex]
+version = "1"
+[dependencies.tempfile]
+version = "3"
+[dependencies.ureq]
+version = "3"
+default-features = false
+features = ["json"]

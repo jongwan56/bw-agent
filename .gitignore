@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+
+/target/
+/native/*.node
+/native/bw-agent
+/native/bw-agent.exe
+/native/.build-*
