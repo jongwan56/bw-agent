@@ -18,14 +18,25 @@ When AI coding or browser agents log in to websites, rotate API tokens, or run a
 - **Passkey sign-in over CDP (`withPasskey`)** — requests OS confirmation for one sign-in on the current top-level page through a compatible Chrome DevTools Protocol (CDP) session. The host signs locally. The helper never activates the browser.
 - **Vault writes (`create`, `update`)** — create items with auto-generated strong passwords (`generatePassword: true`) or save into specific organizations and collections by name or ID.
 
-## Requirements
+## Installation
+
+### Homebrew (recommended on macOS)
+
+```sh
+brew install jongwan56/tap/bw-agent
+bw-agent --help
+```
+
+Homebrew builds the Rust CLI and installs the official Bitwarden CLI (`bw`) automatically. If Homebrew asks for trust, review the [formula](https://github.com/jongwan56/homebrew-tap/blob/main/Formula/bw-agent.rb), run `brew trust --formula jongwan56/tap/bw-agent` and retry the install.
+
+Continue with [Quick Start](#quick-start) to connect your vault. The [agent skill](#agent-skill) is included. For the optional JavaScript passkey helper, follow the [Node.js setup](#nodejs-wrapper-and-libraries).
+
+### Build from source
 
 - **Rust** stable, Cargo and the platform linker to build from source
 - **Node.js** `>= 20` for npm installation, JS integrations and the integration tests only
 - **Bitwarden CLI (`bw`)** installed on `PATH` (e.g. `brew install bitwarden-cli` or `npm i -g @bitwarden/cli`)
 - **macOS** for native Keychain access & `launchd` LaunchAgent automation and managed `bw-agent serve`. Other platforms require a separately managed, unlocked `bw serve` instance.
-
-## Installation
 
 Clone the source repository.
 
@@ -45,7 +56,7 @@ Cargo installs `bw-agent` in its bin directory. With a standalone Bitwarden CLI,
 
 ### Node.js wrapper and libraries
 
-For development, run these commands in the checkout. The test script builds the CLI and native Node addon.
+For development, [clone the source repository](#build-from-source) and run these commands in the checkout. The test script builds the CLI and native Node addon.
 
 ```sh
 npm test
@@ -274,7 +285,11 @@ See [SECURITY.md](SECURITY.md) for the trust model, test coverage and release cr
 
 ## Agent Skill
 
-A ready-to-use Agent Skill is bundled at [`skills/bw-agent/SKILL.md`](skills/bw-agent/SKILL.md). Symlink or copy `skills/bw-agent` into your agent's skills directory (for example `~/.agents/skills/bw-agent`) so your AI agents can discover the workflow.
+Symlink or copy the directory containing [SKILL.md](skills/bw-agent/SKILL.md) into your agent’s skills directory (for example `~/.agents/skills/bw-agent`). In a source checkout, the directory is `skills/bw-agent`. For Homebrew installations, use the following command to print its path.
+
+```sh
+echo "$(brew --prefix bw-agent)/share/bw-agent/skills/bw-agent"
+```
 
 ## Security Model & Threat Boundaries
 
